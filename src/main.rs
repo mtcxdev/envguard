@@ -3,7 +3,7 @@ use envguard::{config::Schema, parser, validator};
 use std::{fs, io::Write, path::{Path, PathBuf}, process::ExitCode};
 
 #[derive(Parser)]
-#[command(version, about = "Validate environment configuration locally")]
+#[command(version, about = "Validate environment configuration locally", after_help = "Optional support: https://github.com/sponsors/mtcxdev")]
 struct Cli {
     #[command(subcommand)]
     command: Command,

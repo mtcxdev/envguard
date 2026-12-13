@@ -4,7 +4,26 @@ Validate before you deploy.
 
 A small local Rust CLI for checking dotenv configuration against a TOML schema or an example file. No service, account, or network access is required by the CLI.
 
-**Status:** initial implementation under review; not yet released.
+**Status:** source implementation on main; registry or binary release not implied.
+
+## Architecture
+
+**Runtime:** Local Rust executable.
+
+clap command parsing → dotenv parser → TOML schema loading → validator → terminal or JSON report. `src/parser.rs` handles dotenv syntax, `src/config.rs` loads rules, `src/validator.rs` checks values; `src/main.rs` handles CLI I/O. No background service or network requests.
+
+## Capabilities
+
+Validate variables before deployments, compare environment names across environments, generate a schema from an example file, and enforce validation in CI.
+
+## Get started
+
+```sh
+git clone https://github.com/mtcxdev/envguard.git
+cd envguard
+cargo install --path .
+envguard --help
+```
 
 ## Installation from source
 
@@ -60,3 +79,7 @@ cargo fmt --check
 ```
 
 MIT licensed.
+
+## Support development
+
+This project is MIT licensed. All implemented functionality is available without a donation, paid tier or license check. If it helps you, consider [sponsoring mtcxdev on GitHub](https://github.com/sponsors/mtcxdev) to support maintenance, documentation and future improvements. Sponsorship is entirely optional.
