@@ -1,0 +1,17 @@
+[variables.PORT]
+type = "integer"
+min = 1
+max = 65535
+
+[variables.DEBUG]
+type = "boolean"
+required = false
+
+[variables.APP_ENV]
+allowed = ["development", "staging", "production"]
+
+[variables.DATABASE_URL]
+type = "url"
+
+[variables.API_KEY]
+min_length = 1

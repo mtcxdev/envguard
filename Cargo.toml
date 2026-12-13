@@ -1,0 +1,14 @@
+[package]
+name = "envguard"
+version = "0.1.0"
+edition = "2021"
+description = "Local environment configuration validation"
+license = "MIT"
+repository = "https://github.com/mtcxdev/envguard"
+
+[dependencies]
+clap = { version = "4.5", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+url = "2"
